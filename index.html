@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Alexis Keskonis | Instructional Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  .display-font{font-family:'Playfair Display',serif;}
+  :root{
+    --navy:#0d2b4e;
+    --blue:#1a5fa8;
+    --sky:#3a8fd4;
+    --light-blue:#e6f1fb;
+    --slate:#4a6080;
+    --white:#ffffff;
+    --off-white:#f4f7fb;
+    --text:#1c2b3a;
+    --muted:#5a738a;
+    --border:#c5d8ee;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--white);}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,43,78,0.97);backdrop-filter:blur(8px);padding:0 2rem;}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .nav-logo{color:#fff;font-size:1rem;font-weight:700;letter-spacing:0.5px;text-decoration:none;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.9rem;letter-spacing:0.3px;transition:color 0.2s;cursor:pointer;}
+  .nav-links a:hover{color:#fff;}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,#1a3f6f 50%,#1a5fa8 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.9);font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:1.5rem;}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:1rem;letter-spacing:-1px;}
+  .hero h1 span{color:#7dc4f5;}
+  .hero-sub{font-size:1.2rem;color:rgba(255,255,255,0.75);max-width:580px;margin:0 auto 2.5rem;line-height:1.7;}
+  .btn{display:inline-block;padding:14px 32px;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;}
+  .btn-primary{background:#fff;color:var(--navy);}
+  .btn-primary:hover{background:#e6f1fb;transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.5);margin-left:1rem;}
+  .btn-outline:hover{background:rgba(255,255,255,0.1);border-color:#fff;}
+  .hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;}
+  .stat{text-align:center;}
+  .stat-num{font-size:2rem;font-weight:800;color:#7dc4f5;}
+  .stat-label{font-size:0.8rem;color:rgba(255,255,255,0.6);letter-spacing:0.5px;text-transform:uppercase;}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem;}
+  .container{max-width:1100px;margin:0 auto;}
+  .section-tag{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:0.75rem;}
+  .section-title{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;color:var(--navy);margin-bottom:1rem;line-height:1.2;}
+  .section-sub{font-size:1rem;color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:3rem;}
+
+  /* ABOUT */
+  .about{background:var(--off-white);}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;}
+  .about-photo{width:100%;aspect-ratio:1;border-radius:16px;background:linear-gradient(135deg,var(--light-blue),var(--border));display:flex;align-items:center;justify-content:center;font-size:5rem;color:var(--slate);border:3px solid var(--border);}
+  .about-content p{color:var(--muted);line-height:1.8;margin-bottom:1rem;font-size:0.97rem;}
+  .about-content strong{color:var(--navy);}
+  .philosophy{background:var(--light-blue);border-left:4px solid var(--sky);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-top:1.5rem;}
+  .philosophy p{font-style:italic;color:var(--blue);font-size:0.95rem;margin:0;}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+  .project-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;}
+  .project-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,95,168,0.12);}
+  .project-embed{width:100%;height:220px;background:linear-gradient(135deg,var(--light-blue),#d0e8f8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .project-embed iframe{width:100%;height:100%;border:none;}
+  .embed-placeholder{text-align:center;color:var(--slate);}
+  .embed-placeholder .icon{font-size:2.5rem;margin-bottom:0.5rem;}
+  .embed-placeholder p{font-size:0.85rem;font-weight:500;}
+  .project-info{padding:1.25rem;}
+  .project-tag{display:inline-block;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;background:var(--light-blue);color:var(--blue);padding:3px 10px;border-radius:20px;font-weight:600;margin-bottom:0.5rem;}
+  .project-title{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;font-family:'Playfair Display',serif;}
+  .project-desc{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+  .project-meta{display:flex;gap:0.5rem;flex-wrap:wrap;}
+  .meta-pill{font-size:0.72rem;background:var(--off-white);color:var(--slate);padding:3px 10px;border-radius:20px;border:1px solid var(--border);}
+  .expand-btn{font-size:0.8rem;color:var(--sky);font-weight:600;background:none;border:none;cursor:pointer;padding:0;margin-top:0.5rem;display:block;}
+  .project-detail{display:none;padding-top:1rem;border-top:1px solid var(--border);margin-top:1rem;}
+  .project-detail.open{display:block;}
+  .detail-row{margin-bottom:0.75rem;}
+  .detail-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);font-weight:600;margin-bottom:0.2rem;}
+  .detail-val{font-size:0.85rem;color:var(--text);line-height:1.6;}
+
+  /* SKILLS */
+  .skills{background:var(--off-white);}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;}
+  .skill-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+  .skill-icon{width:44px;height:44px;border-radius:10px;background:var(--light-blue);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;}
+  .skill-cat{font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:0.75rem;}
+  .skill-list{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .skill-list li{font-size:0.78rem;background:var(--off-white);border:1px solid var(--border);color:var(--slate);padding:4px 10px;border-radius:20px;}
+
+  /* CONTACT */
+  .contact{background:var(--navy);}
+  .contact .section-tag{color:#7dc4f5;}
+  .contact .section-title{color:#fff;}
+  .contact .section-sub{color:rgba(255,255,255,0.65);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  .contact-info{color:rgba(255,255,255,0.8);}
+  .contact-link{display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.95rem;margin-bottom:1rem;transition:color 0.2s;}
+  .contact-link:hover{color:#fff;}
+  .link-icon{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+  .contact-form{display:flex;flex-direction:column;gap:1rem;}
+  .form-group{display:flex;flex-direction:column;gap:0.4rem;}
+  .form-label{font-size:0.8rem;color:rgba(255,255,255,0.7);letter-spacing:0.3px;}
+  .form-input,.form-textarea{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:10px 14px;color:#fff;font-size:0.9rem;font-family:inherit;outline:none;transition:border 0.2s;}
+  .form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,0.35);}
+  .form-input:focus,.form-textarea:focus{border-color:rgba(125,196,245,0.6);}
+  .form-textarea{resize:vertical;min-height:120px;}
+  .btn-send{background:#7dc4f5;color:var(--navy);font-weight:700;padding:12px 28px;border-radius:8px;border:none;font-size:0.95rem;cursor:pointer;transition:background 0.2s;align-self:flex-start;}
+  .btn-send:hover{background:#a8d8f8;}
+
+  /* FOOTER */
+  footer{background:#071826;padding:1.5rem 2rem;text-align:center;}
+  footer p{color:rgba(255,255,255,0.35);font-size:0.8rem;}
+
+  @media(max-width:720px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;}
+    .about-photo{max-width:200px;margin:0 auto;}
+    .hero-stats{gap:1.5rem;}
+    .btn-outline{margin-left:0;margin-top:0.75rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Alexis Keskonis</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div>
+    <div class="hero-badge">Instructional Designer</div>
+    <h1 class="display-font">Designing Learning<br><span>For All Learners</span></h1>
+    <p class="hero-sub">I create engaging, research-backed curriculum experiences rooted in the belief that every learner deserves access to high-quality learning — regardless of ability, background, or need.</p>
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Courses Designed</div></div>
+      <div class="stat"><div class="stat-num">8K+</div><div class="stat-label">Learners Reached</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-content">
+        <p class="section-tag">About Me</p>
+        <h2 class="section-title display-font">Hi, I'm Alexis!</h2>
+        <p>I'm an instructional designer with a passion for creating curriculum that doesn't just inform — it <strong>transforms</strong>. With a background in special education, ELL, instructional design, science of reading, and UX design, I bring a uniquely human-centered lens to every learning experience I build. I approach AI strategically — leveraging generative AI tools to increase content development efficiency, modernize learning experiences, and expand what's possible for diverse learners, all while upholding ethical standards for AI-generated content in education.</p>
+        <p>I specialize in developing e-learning modules, interactive courses, and blended learning programs that center equity and access — particularly for students with significant cognitive disabilities, English language learners, and diverse learners across K-12 contexts. My experience spans both student and adult learners: I also design professional development and certification preparation courses for adult learners seeking professional licenses and upcoming certification exams, such as the Praxis. I've collaborated with curriculum teams, subject matter experts, and LMS administrators to take learning from concept to classroom.</p>
+        <p>When I'm not mapping learning objectives to assessments, you'll find me reading about educational psychology or experimenting with new tools in the ID space.</p>
+        <div class="philosophy">
+          <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--blue);font-size:0.95rem;margin:0;">"Good design makes learning feel effortless. Great design makes learners forget they're learning at all."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:#fff;">
+  <div class="container">
+    <p class="section-tag">Portfolio</p>
+    <h2 class="section-title display-font">Featured Projects</h2>
+    <p class="section-sub">Each project below is interactive — click to explore the module and read about the design process behind it.</p>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div style="height:220px;background:linear-gradient(180deg,#000510 0%,#0a1628 40%,#0d2b4e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;position:relative;overflow:hidden;">
+          <!-- Stars -->
+          <div style="position:absolute;inset:0;">
+            <div style="position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;top:10%;left:15%;opacity:0.9;"></div>
+            <div style="position:absolute;width:1px;height:1px;background:#fff;border-radius:50%;top:20%;left:30%;opacity:0.7;"></div>
+            <div style="position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;top:15%;left:50%;opacity:0.8;"></div>
+            <div style="position:absolute;width:1px;height:1px;background:#fff;border-radius:50%;top:30%;left:70%;opacity:0.6;"></div>
+            <div style="position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;top:8%;left:80%;opacity:0.9;"></div>
+            <div style="position:absolute;width:1px;height:1px;background:#fff;border-radius:50%;top:40%;left:90%;opacity:0.7;"></div>
+            <div style="position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;top:25%;left:5%;opacity:0.8;"></div>
+            <div style="position:absolute;width:1px;height:1px;background:#fff;border-radius:50%;top:50%;left:25%;opacity:0.5;"></div>
+            <div style="position:absolute;width:2px;height:2px;background:#ffe066;border-radius:50%;top:12%;left:60%;opacity:1;box-shadow:0 0 4px #ffe066;"></div>
+            <div style="position:absolute;width:1px;height:1px;background:#fff;border-radius:50%;top:35%;left:45%;opacity:0.6;"></div>
+            <div style="position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;top:5%;left:92%;opacity:0.8;"></div>
+            <div style="position:absolute;width:1px;height:1px;background:#fff;border-radius:50%;top:55%;left:75%;opacity:0.5;"></div>
+          </div>
+          <!-- Planet -->
+          <div style="position:absolute;bottom:-20px;right:-20px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dc4f5,#1a5fa8,#0d2b4e);box-shadow:0 0 20px rgba(125,196,245,0.4);opacity:0.7;"></div>
+          <!-- Rocket -->
+          <div style="font-size:3rem;z-index:1;filter:drop-shadow(0 0 8px rgba(255,200,50,0.6));">🚀</div>
+          <div style="color:#fff;font-weight:700;font-size:1rem;z-index:1;text-shadow:0 0 10px rgba(125,196,245,0.8);">Blast Off by Tens</div>
+          <a href="https://dynamic-lebkuchen-727c28.netlify.app/" target="_blank" style="background:#ffe066;color:#0d2b4e;font-weight:700;padding:8px 20px;border-radius:8px;text-decoration:none;font-size:0.85rem;z-index:1;">▶ Launch Module</a>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">E-Learning Module</span>
+          <div class="project-title">Access to Core Curriculum: Base Ten Interactive Module</div>
+          <p class="project-desc">An interactive e-learning module providing students with significant cognitive disabilities meaningful access to grade-level base ten concepts through multi-modal, universally designed learning experiences.</p>
+          <div class="project-meta">
+            <span class="meta-pill">3rd Grade</span>
+            <span class="meta-pill">Significant Cognitive Disabilities</span>
+            <span class="meta-pill">Alt. State Standards</span>
+            <span class="meta-pill">UDL</span>
+          </div>
+          <button class="expand-btn" onclick="toggleDetail(this)">+ View project details</button>
+          <div class="project-detail">
+            <div class="detail-row"><div class="detail-label">Overview</div><div class="detail-val">This module is one sample from a larger series of interactive e-learning experiences aligned to a base ten core curriculum unit. The full series was designed to provide students with significant cognitive disabilities meaningful, sequential access to grade-level math content. Each module addresses a variety of student needs including visual impairments, different levels of communication, and varying teacher knowledge of content — grounded in alternative state standards and bridging to foundational math skills with vertical alignment considerations throughout the unit.</div></div>
+            <div class="detail-row"><div class="detail-label">Learning Objectives</div><div class="detail-val">Students will make groups of ten and build representations of numbers up to 19 by creating a group — foundational skills needed to access core curriculum at grade level.</div></div>
+            <div class="detail-row"><div class="detail-label">Design Process</div><div class="detail-val">Conducted needs analysis across a network of 40+ schools, built learner personas representing diverse student profiles, mapped a 6-objective ADDIE plan, and iterated through 2 pilot rounds with classroom feedback. The module is grounded in errorless learning methodology — prompts are intentionally embedded and gradually faded throughout the simulation to foster independence, calibrated to the client and student population to ensure learners experience success while building toward autonomous skill application.</div></div>
+            <div class="detail-row"><div class="detail-label">Outcomes</div><div class="detail-val">Higher engagement observed during structured learning activities and increased generalization of skills outside of the e-learning modules into real-world contexts. Student achievement for this unit increased by 27%, reflecting the impact of accessible, intentionally designed learning experiences.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div style="height:220px;background:linear-gradient(160deg,#0d2b4e 0%,#1a3f6f 50%,#1a5fa8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;position:relative;overflow:hidden;padding:1rem;">
+          <!-- Background circles -->
+          <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(125,196,245,0.08);border:1px solid rgba(125,196,245,0.15);"></div>
+          <div style="position:absolute;bottom:-40px;left:-20px;width:150px;height:150px;border-radius:50%;background:rgba(125,196,245,0.05);border:1px solid rgba(125,196,245,0.1);"></div>
+          <!-- Floating dots -->
+          <div style="position:absolute;top:18px;left:18px;width:5px;height:5px;border-radius:50%;background:rgba(125,196,245,0.5);"></div>
+          <div style="position:absolute;top:35px;left:40px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.3);"></div>
+          <div style="position:absolute;bottom:25px;right:30px;width:4px;height:4px;border-radius:50%;background:rgba(125,196,245,0.4);"></div>
+          <!-- Document card -->
+          <div style="position:relative;z-index:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:0.7rem 1rem;width:82%;backdrop-filter:blur(4px);">
+            <div style="font-size:0.55rem;font-weight:700;color:#7dc4f5;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.4rem;">📋 PLAAFP — Present Levels</div>
+            <div style="height:4px;background:rgba(255,255,255,0.15);border-radius:3px;margin-bottom:0.2rem;width:90%;"></div>
+            <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:0.2rem;width:70%;"></div>
+            <div style="height:4px;background:rgba(255,255,255,0.15);border-radius:3px;margin-bottom:0.5rem;width:80%;"></div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <div style="background:rgba(125,196,245,0.25);color:#7dc4f5;font-size:0.5rem;padding:2px 8px;border-radius:20px;font-weight:600;border:1px solid rgba(125,196,245,0.3);">Academic</div>
+              <div style="background:rgba(125,196,245,0.25);color:#7dc4f5;font-size:0.5rem;padding:2px 8px;border-radius:20px;font-weight:600;border:1px solid rgba(125,196,245,0.3);">Functional</div>
+              <div style="background:rgba(125,196,245,0.25);color:#7dc4f5;font-size:0.5rem;padding:2px 8px;border-radius:20px;font-weight:600;border:1px solid rgba(125,196,245,0.3);">IEP Goals</div>
+            </div>
+          </div>
+          <div style="color:#fff;font-weight:700;font-size:0.9rem;z-index:1;text-shadow:0 1px 4px rgba(0,0,0,0.3);">Writing an Effective PLAAFP</div>
+          <a href="https://boudreaux70433.github.io/PLAAFP-Module/" target="_blank" style="background:#7dc4f5;color:#0d2b4e;font-weight:700;padding:7px 20px;border-radius:8px;text-decoration:none;font-size:0.82rem;z-index:1;">▶ Launch Module</a>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">AI-Assisted Course</span>
+          <div class="project-title">Writing an Effective PLAAFP: A Guide for New Special Education Teachers</div>
+          <p class="project-desc">A self-paced Articulate Storyline course supporting new special education teachers in an alternative certification program — building the knowledge and skills needed to write an effective Present Levels of Academic Achievement and Functional Performance (PLAAFP) as a foundation for IEP development.</p>
+          <div class="project-meta">
+            <span class="meta-pill">Articulate Storyline</span>
+            <span class="meta-pill">Professional Development</span>
+            <span class="meta-pill">Special Education</span>
+            <span class="meta-pill">Data Analysis</span>
+          </div>
+          <button class="expand-btn" onclick="toggleDetail(this)">+ View project details</button>
+          <div class="project-detail">
+            <div class="detail-row"><div class="detail-label">Overview</div><div class="detail-val">This course is part of a larger alternative certification program supporting teachers in obtaining their professional teaching license and passing the Praxis state exam. It prepares new special education teachers with the foundational skills needed to understand and write a compliant, effective PLAAFP as part of the IEP process — built in Articulate Storyline for an engaging, interactive learning experience.</div></div>
+            <div class="detail-row"><div class="detail-label">Learning Objectives</div><div class="detail-val">Educators will identify key components of an effective PLAAFP, analyze sample student data to inform present levels, and write a PLAAFP to eventually support the creation of IEP goals in a later module of the certification series.</div></div>
+            <div class="detail-row"><div class="detail-label">Design Process</div><div class="detail-val">Partnered with the Teaching & Learning Executive Director and Teacher Development Director overseeing the district's alternative certification program. Used backward design mapped to state special education teacher competencies. Leveraged generative AI tools to increase the efficiency of storyboard creation after aligning content with subject matter experts. AI-generative video content was produced, edited, and integrated into the module to enhance engagement and provide visual modeling for adult learners. Incorporated scenario-based learning and branching practice activities to build application skills.</div></div>
+            <div class="detail-row"><div class="detail-label">Outcomes</div><div class="detail-val">The overall alternative certification program for teachers seeking mild/moderate certification achieved a 93% program completion pass rate and an 88% Praxis pass rate among participants.</div></div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div style="height:220px;background:linear-gradient(160deg,#1b4332 0%,#2d6a4f 50%,#40916c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6rem;position:relative;overflow:hidden;padding:1rem;">
+          <!-- Background circles -->
+          <div style="position:absolute;top:-30px;right:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"></div>
+          <div style="position:absolute;bottom:-40px;left:-20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);"></div>
+          <!-- Floating dots -->
+          <div style="position:absolute;top:20px;left:20px;width:5px;height:5px;border-radius:50%;background:rgba(180,255,180,0.4);"></div>
+          <div style="position:absolute;top:40px;left:45px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.25);"></div>
+          <div style="position:absolute;bottom:28px;right:35px;width:4px;height:4px;border-radius:50%;background:rgba(180,255,180,0.35);"></div>
+          <!-- Shopping list card -->
+          <div style="position:relative;z-index:1;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:0.65rem 1rem;width:82%;backdrop-filter:blur(4px);">
+            <div style="font-size:0.55rem;font-weight:700;color:#b7e4c7;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.45rem;">🛒 Shopping List</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.2rem 0.5rem;">
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px;"><span>🥛</span> Milk</div>
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px;"><span>🍞</span> Bread</div>
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px;"><span>🍎</span> Apples</div>
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px;"><span>🥚</span> Eggs</div>
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px;"><span>🧀</span> Cheese</div>
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:4px;"><span>🥕</span> Carrots</div>
+            </div>
+          </div>
+          <div style="color:#fff;font-weight:700;font-size:0.9rem;z-index:1;text-shadow:0 1px 4px rgba(0,0,0,0.3);">Community Skills: Grocery Store</div>
+          <a href="https://boudreaux70433.github.io/grocery-checkout/" target="_blank" style="background:#b7e4c7;color:#1b4332;font-weight:700;padding:7px 20px;border-radius:8px;text-decoration:none;font-size:0.82rem;z-index:1;">▶ Launch Module</a>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Interactive Game</span>
+          <div class="project-title">Community Skills: Let's Go to the Grocery Store!</div>
+          <p class="project-desc">A multi-step, interactive life skills game where students navigate a real-world trip to the grocery store — practicing sequencing, decision-making, and community skills essential for transition-age learners.</p>
+          <div class="project-meta">
+            <span class="meta-pill">AI-Generative Tools</span>
+            <span class="meta-pill">HTML</span>
+            <span class="meta-pill">Life Skills</span>
+            <span class="meta-pill">Transition Age</span>
+          </div>
+          <button class="expand-btn" onclick="toggleDetail(this)">+ View project details</button>
+          <div class="project-detail">
+            <div class="detail-row"><div class="detail-label">Overview</div><div class="detail-val">Designed for middle through transition-age students with significant cognitive disabilities, this game builds real-world community skills through an engaging, multi-step grocery store experience. The module supports a range of learner needs including AAC users, visual supports, and varying ability levels.</div></div>
+            <div class="detail-row"><div class="detail-label">Learning Objectives</div><div class="detail-val">Students will navigate safely to a store, locate items using a shopping list, follow a multi-step checkout sequence, and demonstrate functional community skills applicable to real-world settings.</div></div>
+            <div class="detail-row"><div class="detail-label">Design Process</div><div class="detail-val">Designed with UDL principles and alternative state standards in mind. Incorporated visual and text prompts, AAC-friendly interactions, and positive reinforcement feedback at each stage to support a range of communication and ability levels. Utilized artificial intelligence tools to generate, edit, and manage visual content and interactive elements throughout the development process.</div></div>
+            <div class="detail-row"><div class="detail-label">Outcomes</div><div class="detail-val">To be updated upon pilot completion.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+    <p class="section-tag">Skills & Tools</p>
+    <h2 class="section-title display-font">What I Bring to the Table</h2>
+    <p class="section-sub">From curriculum theory to authoring tools, I work across the full instructional design stack.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">✏️</div>
+        <div class="skill-cat">Instructional Design</div>
+        <ul class="skill-list">
+          <li>ADDIE Framework</li><li>UDL</li><li>Backward Design</li><li>Bloom's Taxonomy</li><li>Learning Objectives</li><li>Needs Analysis</li><li>Storyboarding</li><li>Digital Design Standards (WCAG 2.1/2.2)</li><li>Curriculum Formatting & Production</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-cat">Authoring Tools</div>
+        <ul class="skill-list">
+          <li>Articulate Storyline 360</li><li>Adobe Suite</li><li>AI-Generative Video Content & Editing</li><li>Canva</li><li>Google Workspace</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📚</div>
+        <div class="skill-cat">Curriculum & Standards</div>
+        <ul class="skill-list">
+          <li>State Standards (All Content Areas)</li><li>Alternative State Standards</li><li>Language Acquisition Standards</li><li>NGSS</li><li>Scope & Sequence</li><li>Vertical Alignment</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-cat">LMS & Technology</div>
+        <ul class="skill-list">
+          <li>Canvas LMS</li><li>Google Classroom</li><li>Renaissance</li><li>Brightspace by D2L</li><li>Blackboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-tag">Get in Touch</p>
+    <h2 class="section-title display-font">Let's Work Together</h2>
+    <p class="section-sub">I'm actively seeking opportunities in instructional design and curriculum development. I'd love to connect!</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="mailto:keskonis20@gmail.com" class="contact-link">
+          <span class="link-icon">✉️</span> keskonis20@gmail.com
+        </a>
+        <a href="#" class="contact-link">
+          <span class="link-icon">📍</span> Open to Remote & On-site
+        </a>
+      </div>
+      <div>
+        <div style="color:rgba(255,255,255,0.75);line-height:1.8;font-size:0.95rem;">
+          <p style="margin-bottom:1rem;">I'm actively seeking opportunities in instructional design and curriculum development. The best way to reach me is directly by email — I'd love to connect!</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Jane Doe · Instructional Designer · Built with care</p>
+</footer>
+
+<script>
+function navTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    const target = document.getElementById(this.getAttribute('href').slice(1));
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+function toggleDetail(btn){
+  const detail=btn.nextElementSibling;
+  const isOpen=detail.classList.contains('open');
+  detail.classList.toggle('open');
+  btn.textContent=isOpen?'+ View project details':'− Hide project details';
+}
+function handleSubmit(e){
+  e.preventDefault();
+  document.getElementById('form-msg').style.display='block';
+  e.target.reset();
+}
+</script>
+</body>
+</html>
